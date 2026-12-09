@@ -1,15 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
+  --font-serif: "Libre Caslon Condensed", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* Nathalia Parfums — Quiet Luxury Color Palette */
+  --color-alabaster: #F7F2EF;
+  --color-parchment: #F3EFEC;
+  --color-linen: #EEEAE7;
+  --color-sand-card: #E2DEDA;
+
+  --color-hairline: #E7E3E0;
+  --color-stone-border: #D1C5B7;
+  --color-outline-muted: #B7B2AF;
+
+  --color-obsidian: #0E0E0E;
+  --color-charcoal: #131313;
+  --color-umber-ink: #423E3B;
+  --color-taupe-muted: #78716A;
+
+  --color-antique-gold: #957240;
+  --color-champagne-gold: #C2AC8A;
+  --color-espresso-overlay: #524734;
 }
 
-html,
-body {
-  @apply bg-white dark:bg-gray-950;
-
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-alabaster);
+    color: var(--color-obsidian);
   }
+
+  body {
+    background-color: var(--color-alabaster);
+    color: var(--color-obsidian);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

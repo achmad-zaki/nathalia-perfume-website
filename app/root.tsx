@@ -9,6 +9,11 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { CartProvider } from "~/context/cart-context";
+import { Navbar } from "~/components/Navbar";
+import { Footer } from "~/components/Footer";
+import { CartDrawer } from "~/components/CartDrawer";
+import { SearchModal } from "~/components/SearchModal";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -17,22 +22,18 @@ export const links: Route.LinksFunction = () => [
     href: "https://fonts.gstatic.com",
     crossOrigin: "anonymous",
   },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
-  },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="id">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
       </head>
-      <body>
+      <body className="min-h-dvh flex flex-col bg-alabaster text-obsidian">
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -42,19 +43,29 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <CartProvider>
+      <Navbar />
+      <main className="flex-1">
+        <Outlet />
+      </main>
+      <Footer />
+      <CartDrawer />
+      <SearchModal />
+    </CartProvider>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = "Oops!";
-  let details = "An unexpected error occurred.";
+  let message = "Terjadi Kesalahan";
+  let details = "Maaf, terjadi gangguan yang tidak terduga.";
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error";
+    message = error.status === 404 ? "404" : "Kesalahan";
     details =
       error.status === 404
-        ? "The requested page could not be found."
+        ? "Halaman yang Anda cari tidak dapat ditemukan."
         : error.statusText || details;
   } else if (import.meta.env.DEV && error && error instanceof Error) {
     details = error.message;
@@ -62,11 +73,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
+    <main className="pt-20 p-6 container mx-auto max-w-3xl text-center">
+      <h1 className="font-serif text-5xl text-obsidian">{message}</h1>
+      <p className="mt-4 text-umber-ink">{details}</p>
       {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
+        <pre className="mt-6 w-full p-4 overflow-x-auto text-left text-xs bg-linen">
           <code>{stack}</code>
         </pre>
       )}
