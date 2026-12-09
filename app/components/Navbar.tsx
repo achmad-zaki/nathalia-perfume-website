@@ -1,12 +1,12 @@
 import { RiCloseLine, RiMenuLine, RiSearchLine } from "@remixicon/react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link, NavLink } from "react-router";
 import { useCart } from "~/context/cart-context";
+import { useEscapeKey } from "~/hooks/use-escape-key";
 
 const NAV_LINKS = [
   { to: "/", label: "Beranda", end: true },
   { to: "/collection", label: "Koleksi", end: false },
-  { to: "/#keahlian", label: "Keahlian", end: false },
   { to: "/journal", label: "Jurnal", end: false },
   { to: "/#tentang", label: "Tentang", end: false },
 ];
@@ -15,6 +15,9 @@ export function Navbar() {
   const { totalItems, openCart, openSearch } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
+  useEscapeKey(mobileOpen, closeMobile);
 
   useEffect(() => {
     const handleScroll = () => {

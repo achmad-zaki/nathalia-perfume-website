@@ -1,11 +1,15 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { useCart } from "~/context/cart-context";
 import { formatIDR, PRODUCTS } from "~/data/products";
+import { useDialog } from "~/hooks/use-dialog";
 
 export function SearchModal() {
   const { isSearchOpen, closeSearch } = useCart();
   const [query, setQuery] = useState("");
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useDialog(isSearchOpen, panelRef, closeSearch);
 
   if (!isSearchOpen) return null;
 
@@ -34,14 +38,17 @@ export function SearchModal() {
         onClick={closeSearch}
       />
 
-      <div className="relative z-10 w-full max-w-2xl bg-alabaster border border-hairline shadow-xl p-6 sm:p-8">
+      <div
+        ref={panelRef}
+        className="relative z-10 w-full max-w-2xl bg-alabaster border border-hairline shadow-xl p-6 sm:p-8"
+      >
         <div className="flex items-center justify-between border-b border-hairline pb-4">
           <input
             type="search"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cari parfum, kategori, atau aroma (mis. Vanila, Iris, Amber)..."
+            placeholder="Cari parfum, kategori, atau aroma (mis. Bergamot, Iris, Amber)..."
             className="w-full bg-transparent text-base text-obsidian placeholder:text-taupe-muted focus:outline-none"
           />
           <button

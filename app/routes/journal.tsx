@@ -2,6 +2,10 @@ import { RiArrowRightLine } from "@remixicon/react";
 import { useState } from "react";
 import type { Route } from "./+types/journal";
 import {
+  SplitHorizontalCard,
+  TallRightCard,
+} from "~/components/JournalCards";
+import {
   JOURNAL_ARTICLES,
   JOURNAL_CATEGORIES,
   type JournalArticle,
@@ -92,7 +96,6 @@ export default function Journal() {
       ? JOURNAL_ARTICLES
       : JOURNAL_ARTICLES.filter((a) => a.category === selectedCategory);
 
-  const tallLeft = JOURNAL_ARTICLES.find((a) => a.layout === "tall-left");
   const splitCards = JOURNAL_ARTICLES.filter(
     (a) => a.layout === "split-horizontal"
   );
@@ -102,7 +105,7 @@ export default function Journal() {
   );
 
   return (
-    <section className="bg-alabaster py-16 lg:py-24">
+    <section className="bg-alabaster pt-28 pb-16 lg:pt-32 lg:pb-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header matching 45d1745ca594732d08a06bd896174397.webp */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-hairline pb-8">
@@ -146,105 +149,14 @@ export default function Journal() {
         {selectedCategory === "Semua" ? (
           <>
             {/* Top Editorial Bento Grid matching 45d1745ca594732d08a06bd896174397.webp */}
-            <div
-              className={`mt-12 grid grid-cols-1 gap-6 ${
-                tallLeft ? "lg:grid-cols-3" : "lg:grid-cols-2"
-              }`}
-            >
-              {tallLeft && (
-                <article className="bg-linen flex flex-col overflow-hidden">
-                  <div className="aspect-[4/3.6] overflow-hidden">
-                    <img
-                      src={tallLeft.image}
-                      alt={tallLeft.title}
-                      className="size-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between p-7">
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[0.16em] text-taupe-muted">
-                        {tallLeft.category}
-                      </p>
-                      <h2 className="mt-2.5 font-serif text-2xl leading-snug text-obsidian">
-                        {tallLeft.title}
-                      </h2>
-                      <p className="mt-2.5 text-xs leading-relaxed text-umber-ink">
-                        {tallLeft.excerpt}
-                      </p>
-                    </div>
-                    <p className="mt-6 flex items-center justify-end gap-2 text-xs text-obsidian">
-                      <span>{tallLeft.readLabel}</span>
-                      <RiArrowRightLine className="size-3.5" aria-hidden="true" />
-                    </p>
-                  </div>
-                </article>
-              )}
-
+            <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
               <div className="flex flex-col gap-6">
                 {splitCards.map((article) => (
-                  <article
-                    key={article.slug}
-                    className="bg-linen grid grid-cols-1 sm:grid-cols-2 flex-1 overflow-hidden"
-                  >
-                    <div className="p-6 flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.14em] text-taupe-muted">
-                          <span>{article.category}</span>
-                          <span>{article.date}</span>
-                        </div>
-                        <h2 className="mt-3 font-serif text-xl leading-snug text-obsidian">
-                          {article.title}
-                        </h2>
-                        <p className="mt-2 text-xs leading-relaxed text-umber-ink">
-                          {article.excerpt}
-                        </p>
-                      </div>
-                      <p className="mt-5 inline-flex items-center gap-2 text-xs text-obsidian">
-                        <span>{article.readLabel}</span>
-                        <RiArrowRightLine className="size-3.5" aria-hidden="true" />
-                      </p>
-                    </div>
-                    <div className="aspect-square sm:aspect-auto overflow-hidden">
-                      <img
-                        src={article.image}
-                        alt={article.title}
-                        className="size-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-                      />
-                    </div>
-                  </article>
+                  <SplitHorizontalCard key={article.slug} article={article} />
                 ))}
               </div>
 
-              {tallRight && (
-                <article className="relative overflow-hidden bg-linen min-h-[420px] flex flex-col justify-start">
-                  <img
-                    src={tallRight.image}
-                    alt={tallRight.title}
-                    className="absolute inset-0 size-full object-cover object-right-bottom"
-                  />
-                  <div className="relative z-10 p-7">
-                    <div className="flex items-center justify-between gap-4 text-[10px] uppercase tracking-[0.16em] text-taupe-muted">
-                      <span>{tallRight.category}</span>
-                      <span>{tallRight.date}</span>
-                    </div>
-                    <div className="max-w-[68%]">
-                      <h2 className="mt-4 font-serif text-3xl leading-snug text-obsidian">
-                        {tallRight.title}
-                      </h2>
-                      <p className="mt-3 text-xs leading-relaxed text-umber-ink">
-                        {tallRight.excerpt}
-                      </p>
-                      <p className="mt-6 inline-flex items-center gap-2 text-xs text-obsidian">
-                        <span>{tallRight.readLabel}</span>
-                        <RiArrowRightLine
-                          className="size-3.5"
-                          aria-hidden="true"
-                        />
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              )}
+              {tallRight && <TallRightCard article={tallRight} />}
             </div>
 
             {darkBanners.length > 0 && (

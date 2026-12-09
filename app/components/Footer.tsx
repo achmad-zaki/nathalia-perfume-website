@@ -50,8 +50,6 @@ const FOOTER_COLUMNS: { title: string; items: FooterItem[] }[] = [
     title: "JELAJAHI",
     items: [
       { label: "Tentang Maison", href: "/#tentang" },
-      { label: "Bahan Pilihan", href: "/#keahlian" },
-      { label: "Proses Peracikan", href: "/#keahlian" },
       { label: "Jurnal", to: "/journal" },
     ],
   },
@@ -103,7 +101,7 @@ export function Footer() {
           {/* Centered Wordmark + Tagline */}
           <div className="text-center">
             <img
-              src="/images/Nathalia Lumière Desert Bottle.png"
+              src="/images/Elegant Nathalia Calligraphy Wordmark.png"
               alt="Nathalia Parfums"
               className="mx-auto h-14 w-auto object-contain mix-blend-multiply md:h-16"
             />
@@ -153,7 +151,7 @@ export function Footer() {
         {/* Desert Bottle Image */}
         <div className="w-full overflow-hidden">
           <img
-            src={"/images/Nathalia Lumie\u0300re Desert Bottle.png"}
+            src="/images/Nathalia Lumière Desert Bottle.png"
             alt="Nathalia Lumière Desert Bottle"
             className="block h-[280px] w-full object-cover object-center sm:h-[420px] lg:h-auto"
           />

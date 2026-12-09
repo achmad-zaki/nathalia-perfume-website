@@ -13,7 +13,7 @@ export interface JournalArticle {
   excerpt: string;
   readLabel: string;
   image: string;
-  layout: "tall-left" | "split-horizontal" | "tall-right" | "dark-banner";
+  layout: "split-horizontal" | "tall-right" | "dark-banner";
 }
 
 export const JOURNAL_CATEGORIES: JournalCategory[] = [
@@ -37,12 +37,12 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     layout: "split-horizontal",
   },
   {
-    slug: "jiwa-fleur-vanille",
+    slug: "jiwa-lumiere-crystal",
     category: "Inspirasi",
     date: "2 April 2025",
-    title: "Vanila & Kayu: Jiwa di Balik No. 01",
+    title: "Bergamot & Iris: Jiwa di Balik No. 01",
     excerpt:
-      "Menelusuri kehangatan vanila Madagaskar dan ketenangan kayu cendana dalam komposisi perdana kami.",
+      "Menelusuri kesegaran bergamot Calabria dan kelembutan akar iris dalam komposisi perdana kami.",
     readLabel: "Baca kisah",
     image: "/images/Rustic Wood and Dried Flowers on Stone.png",
     layout: "split-horizontal",
@@ -65,7 +65,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     title: "Keindahan Bahan Alami",
     excerpt: "Mengapa kami selalu memilih ekstraksi botani murni dan beretika.",
     readLabel: "Baca selengkapnya",
-    image: "/images/Nathalia Lumière Perfume Bottle.png",
+    image: "/images/Nathalia Lumière Perfume Bottle.png",
     layout: "dark-banner",
   },
   {

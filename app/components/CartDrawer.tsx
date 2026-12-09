@@ -1,8 +1,9 @@
 import { RiAddLine, RiCloseLine, RiSubtractLine } from "@remixicon/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { useCart } from "~/context/cart-context";
 import { formatIDR } from "~/data/products";
+import { useDialog } from "~/hooks/use-dialog";
 
 export function CartDrawer() {
   const {
@@ -14,6 +15,9 @@ export function CartDrawer() {
     subtotal,
   } = useCart();
   const [checkedOut, setCheckedOut] = useState(false);
+  const panelRef = useRef<HTMLElement>(null);
+
+  useDialog(isCartOpen, panelRef, closeCart);
 
   if (!isCartOpen) return null;
 
@@ -36,7 +40,10 @@ export function CartDrawer() {
       />
 
       {/* Drawer Panel */}
-      <aside className="relative z-10 flex h-dvh w-full max-w-md flex-col bg-parchment border-l border-hairline shadow-xl">
+      <aside
+        ref={panelRef}
+        className="relative z-10 flex h-dvh w-full max-w-md flex-col bg-parchment border-l border-hairline shadow-xl"
+      >
         <div className="flex items-center justify-between border-b border-hairline px-6 py-5">
           <h2 className="font-serif text-2xl text-obsidian">Tas Belanja</h2>
           <button

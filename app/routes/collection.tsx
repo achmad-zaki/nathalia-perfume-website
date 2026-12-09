@@ -32,7 +32,7 @@ export default function Collection() {
       : PRODUCTS.filter((p) => p.category === selectedCategory);
 
   return (
-    <section className="bg-alabaster py-16 lg:py-24">
+    <section className="bg-alabaster pt-28 pb-16 lg:pt-32 lg:pb-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header matching reference b710badcfbaab1a421f8408586ea52ce.webp */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-hairline pb-8">

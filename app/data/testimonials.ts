@@ -9,7 +9,7 @@ export type Testimonial = {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      "Fleur Vanille No. 01 benar-benar menangkap nuansa senja yang hangat. Terasa intim dan berkelas tanpa perlu berlebihan, selalu pas untuk berbagai suasana.",
+      "Lumière Crystal No. 01 benar-benar menangkap cahaya pagi yang jernih. Terasa intim dan berkelas tanpa perlu berlebihan, selalu pas untuk berbagai suasana.",
     name: "Isabella V.",
     role: "Kolektor",
     city: "Jakarta",
