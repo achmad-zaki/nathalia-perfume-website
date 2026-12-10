@@ -1,87 +1,99 @@
-# Welcome to React Router!
+# Nathalia Parfums — Seni Kemewahan yang Tenang
 
-A modern, production-ready template for building full-stack React applications using React Router.
+Website *e-commerce* dan katalog editorial untuk **Nathalia Parfums**, merek wewangian *Eau de Parfum* yang dirancang dengan pendekatan *quiet luxury*—menghadirkan pengalaman eksplorasi aroma yang intim, elegan, dan responsif di desktop maupun perangkat seluler.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Pratinjau Website
 
-## Features
+### Tampilan Desktop
+![Tampilan Desktop Nathalia Parfums](public/images/Free%20MacBook%20Pro%20PROLED%20XDR%20Display%20Mockup.webp)
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+### Tampilan Mobile
+![Tampilan Mobile Nathalia Parfums](public/images/iPhone%20Duo.webp)
 
-## Getting Started
+---
 
-### Installation
+## Fitur Utama
 
-Install the dependencies:
+- **Halaman Utama Editorial (`/`)**  
+  Menampilkan *hero section* bernuansa *quiet luxury*, pratinjau koleksi parfum, kuis interaktif **Scent Finder**, testimoni pelanggan, serta bagian filosofi merek (`#tentang`).
+- **Halaman Koleksi & Filter Aroma (`/collection`)**  
+  Menampilkan seluruh katalog parfum dengan tab filter berdasarkan keluarga aroma: **Semua**, **Floral**, **Fresh**, dan **Woody & Amber**.
+- **Halaman Detail Produk (`/product/:slug`)**  
+  Dilengkapi galeri gambar multi-sudut, rincian piramida aroma (*Top*, *Heart*, dan *Base notes*), kisah bahan, detail desain botol, spesifikasi produk, pengatur jumlah pembelian, serta daftar produk terkait.
+- **Kuis Interaktif *Scent Finder***  
+  Membantu pengunjung menemukan parfum yang paling sesuai melalui serangkaian pertanyaan preferensi aroma dengan animasi transisi yang halus, lengkap dengan tombol tambah langsung ke tas belanja.
+- **Pencarian Cepat (*Search Modal*)**  
+  Pencarian instan di seluruh katalog berdasarkan nama parfum, *tagline*, kategori aroma, maupun *notes* tertentu.
+- **Tas Belanja (*Cart Drawer*)**  
+  Panel keranjang belanja geser yang memudahkan pengguna menambah item, mengatur kuantitas, menghapus produk, dan melihat total belanja dalam format mata uang Rupiah (`IDR`).
+
+---
+
+## Koleksi Parfum
+
+| No. | Nama | Kategori | Harga |
+| :--- | :--- | :--- | :--- |
+| No. 01 | **Lumière Crystal** | Fresh | Rp2.650.000 |
+| No. 02 | **Lumière Fluted** | Floral | Rp2.550.000 |
+| No. 03 | **Lumière Sphere** | Fresh | Rp2.490.000 |
+| No. 04 | **Amber Édition** | Woody & Amber | Rp2.790.000 |
+
+---
+
+## Teknologi yang Digunakan
+
+- **Framework**: [React Router](https://reactrouter.com/) (SSR) & React 19
+- **Bahasa**: TypeScript
+- **Styling**: Tailwind CSS v4
+- **Animasi**: Motion (`motion/react`)
+- **Ikon**: Remix Icon (`@remixicon/react`)
+- **Build Tool**: Vite
+
+---
+
+## Struktur Proyek
+
+```text
+app/
+├── components/       # Komponen UI (navbar, footer, cart-drawer, search-modal, scent-finder, product-card, testimonials)
+├── context/          # State global keranjang belanja, drawer, dan modal pencarian (cart-context.tsx)
+├── data/             # Data produk, pertanyaan kuis aroma, dan testimoni
+├── hooks/            # Custom hooks (use-dialog, use-escape-key)
+├── routes/           # Halaman utama (home.tsx), koleksi (collection.tsx), dan detail produk (product.tsx)
+├── app.css           # Konfigurasi tema dan styling global
+├── root.tsx          # Layout utama, metadata HTML, dan ErrorBoundary
+└── routes.ts         # Definisi rute aplikasi
+public/
+└── images/           # Aset gambar produk, kemasan, dan mockup tampilan
+```
+
+---
+
+## Cara Menjalankan Proyek
+
+### 1. Instalasi Dependensi
 
 ```bash
 npm install
 ```
 
-### Development
-
-Start the development server with HMR:
+### 2. Menjalankan Mode Pengembangan
 
 ```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+Aplikasi dapat diakses di `http://localhost:5173`.
 
-## Building for Production
-
-Create a production build:
+### 3. Pemeriksaan Tipe & Build Produksi
 
 ```bash
+# Cek tipe TypeScript
+npm run typecheck
+
+# Build untuk produksi
 npm run build
+
+# Menjalankan server produksi
+npm run start
 ```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
