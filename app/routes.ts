@@ -4,5 +4,4 @@ export default [
   index("routes/home.tsx"),
   route("collection", "routes/collection.tsx"),
   route("product/:slug", "routes/product.tsx"),
-  route("journal", "routes/journal.tsx"),
 ] satisfies RouteConfig;

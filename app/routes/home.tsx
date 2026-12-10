@@ -1,11 +1,7 @@
 import { Link } from "react-router";
-import {
-  SplitHorizontalCard,
-  TallRightCard,
-} from "~/components/JournalCards";
-import { ProductCard } from "~/components/ProductCard";
-import { Testimonials } from "~/components/Testimonials";
-import { JOURNAL_ARTICLES } from "~/data/journal";
+import { ProductCard } from "~/components/product-card";
+import { ScentFinder } from "~/components/scent-finder";
+import { Testimonials } from "~/components/testimonials";
 import { PRODUCTS } from "~/data/products";
 import type { Route } from "./+types/home";
 
@@ -22,10 +18,6 @@ export function meta({ }: Route.MetaArgs) {
 
 export default function Home() {
   const collectionPreview = PRODUCTS.slice(0, 4);
-  const splitCards = JOURNAL_ARTICLES.filter(
-    (a) => a.layout === "split-horizontal"
-  );
-  const tallRight = JOURNAL_ARTICLES.find((a) => a.layout === "tall-right");
 
   return (
     <div>
@@ -33,7 +25,7 @@ export default function Home() {
       <section className="relative min-h-dvh w-full overflow-hidden bg-alabaster">
         {/* Background Product Composition */}
         <img
-          src="/images/Nathalia Fleur Vanille Perfume Elegance.png"
+          src="/images/fleur-vanille-elegance.png"
           alt="Nathalia Parfums No. 01 Lumière Crystal di atas batu travertine dan sutra hangat"
           className="absolute inset-0 size-full object-cover object-center lg:object-right"
         />
@@ -113,51 +105,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. EDITORIAL JOURNAL PREVIEW */}
-      <section className="bg-alabaster py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10">
-            <div>
-              <h2 className="font-serif text-4xl sm:text-5xl font-normal text-obsidian">
-                Jurnal Editorial
-              </h2>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-umber-ink">
-                Kisah tentang aroma, keahlian meracik, dan ritme hidup yang
-                lebih penuh intensi.
-              </p>
-            </div>
-            <Link
-              to="/journal"
-              className="text-xs uppercase tracking-[0.14em] text-obsidian border-b border-obsidian pb-1 self-start sm:self-auto hover:opacity-70"
-            >
-              Baca Semua Artikel
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Center Stack: Two Split Horizontal Cards */}
-            <div className="flex flex-col gap-6">
-              {splitCards.map((article) => (
-                <SplitHorizontalCard
-                  key={article.slug}
-                  article={article}
-                  headingAs="h3"
-                  linkTo="/journal"
-                />
-              ))}
-            </div>
-
-            {/* Right Tall Editorial Card */}
-            {tallRight && (
-              <TallRightCard
-                article={tallRight}
-                headingAs="h3"
-                linkTo="/journal"
-              />
-            )}
-          </div>
-        </div>
-      </section>
+      {/* 3. SCENT FINDER QUIZ */}
+      <ScentFinder />
 
       {/* 4. TESTIMONIALS */}
       <Testimonials />

@@ -7,7 +7,7 @@ import { useEscapeKey } from "~/hooks/use-escape-key";
 const NAV_LINKS = [
   { to: "/", label: "Beranda", end: true },
   { to: "/collection", label: "Koleksi", end: false },
-  { to: "/journal", label: "Jurnal", end: false },
+  { to: "/#temukan-aroma", label: "Temukan Aroma", end: false },
   { to: "/#tentang", label: "Tentang", end: false },
 ];
 
@@ -45,7 +45,7 @@ export function Navbar() {
           aria-label="Nathalia Parfums Beranda"
         >
           <img
-            src="/images/Elegant Nathalia Calligraphy Wordmark.png"
+            src="/images/nathalia-wordmark.png"
             alt="Nathalia Parfums"
             className="h-10 w-auto object-contain mix-blend-multiply"
           />

@@ -10,10 +10,10 @@ import {
 import type { Route } from "./+types/root";
 import "./app.css";
 import { CartProvider } from "~/context/cart-context";
-import { Navbar } from "~/components/Navbar";
-import { Footer } from "~/components/Footer";
-import { CartDrawer } from "~/components/CartDrawer";
-import { SearchModal } from "~/components/SearchModal";
+import { Navbar } from "~/components/navbar";
+import { Footer } from "~/components/footer";
+import { CartDrawer } from "~/components/cart-drawer";
+import { SearchModal } from "~/components/search-modal";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },

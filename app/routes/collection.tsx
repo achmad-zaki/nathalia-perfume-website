@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Route } from "./+types/collection";
-import { ProductCard } from "~/components/ProductCard";
+import { ProductCard } from "~/components/product-card";
 import { PRODUCTS, type ScentCategory } from "~/data/products";
 
 export function meta({}: Route.MetaArgs) {
