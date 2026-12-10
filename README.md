@@ -8,7 +8,7 @@ Website *e-commerce* dan katalog editorial untuk **Nathalia Parfums**, merek wew
 ![Tampilan Desktop Nathalia Parfums](public/images/Free%20MacBook%20Pro%20PROLED%20XDR%20Display%20Mockup.webp)
 
 ### Tampilan Mobile
-![Tampilan Mobile Nathalia Parfums](public/images/iPhone%20Duo.webp)
+![Tampilan Mobile Nathalia Parfums](public/images/iPhone%2018%20Pro.webp)
 
 ---
 
