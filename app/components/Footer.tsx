@@ -100,7 +100,7 @@ export function Footer() {
           {/* Centered Wordmark + Tagline */}
           <div className="text-center">
             <img
-              src="/images/nathalia-wordmark.png"
+              src="/images/nathalia-wordmark.webp"
               alt="Nathalia Parfums"
               className="mx-auto h-14 w-auto object-contain mix-blend-multiply md:h-16"
             />
@@ -150,7 +150,7 @@ export function Footer() {
         {/* Desert Bottle Image */}
         <div className="w-full overflow-hidden">
           <img
-            src="/images/lumiere-desert-bottle.png"
+            src="/images/lumiere-desert-bottle.webp"
             alt="Nathalia Lumière Desert Bottle"
             className="block h-[280px] w-full object-cover object-center sm:h-[420px] lg:h-auto"
           />

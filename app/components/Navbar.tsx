@@ -45,7 +45,7 @@ export function Navbar() {
           aria-label="Nathalia Parfums Beranda"
         >
           <img
-            src="/images/nathalia-wordmark.png"
+            src="/images/nathalia-wordmark.webp"
             alt="Nathalia Parfums"
             className="h-10 w-auto object-contain mix-blend-multiply"
           />

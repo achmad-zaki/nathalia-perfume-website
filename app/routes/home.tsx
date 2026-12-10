@@ -25,7 +25,7 @@ export default function Home() {
       <section className="relative min-h-dvh w-full overflow-hidden bg-alabaster">
         {/* Background Product Composition */}
         <img
-          src="/images/fleur-vanille-elegance.png"
+          src="/images/fleur-vanille-elegance.webp"
           alt="Nathalia Parfums No. 01 Lumière Crystal di atas batu travertine dan sutra hangat"
           className="absolute inset-0 size-full object-cover object-center lg:object-right"
         />
